@@ -1,0 +1,12 @@
+{
+  "name": "andrealb022-skills",
+  "description": "Agent skills by andrealb022",
+  "owner": { "name": "andrealb022", "url": "https://github.com/andrealb022" },
+  "plugins": [
+    {
+      "name": "deadline-keeper",
+      "source": "./",
+      "description": "Turns personal documents into a calendar of deadlines with reminders, computing implicit dates from official rules. Full rule pack for Italy."
+    }
+  ]
+}

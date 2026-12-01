@@ -1,0 +1,13 @@
+{
+  "name": "deadline-keeper",
+  "version": "1.0.0",
+  "description": "Turns personal documents into a calendar of deadlines with reminders, computing implicit dates (inspections, ID renewals, taxes) from official rules. Full rule pack for Italy.",
+  "author": {
+    "name": "andrealb022",
+    "url": "https://github.com/andrealb022"
+  },
+  "homepage": "https://github.com/andrealb022/deadline-keeper",
+  "repository": "https://github.com/andrealb022/deadline-keeper",
+  "license": "MIT",
+  "keywords": ["deadlines", "reminders", "calendar", "ics", "documents", "italy", "claude-skill", "agent-skills"]
+}

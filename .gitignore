@@ -1,0 +1,10 @@
+dist/
+*.zip
+evals/results/
+skills/deadline-keeper/evals/results/
+*-workspace/
+.DS_Store
+__pycache__/
+*.ics
+facts.json
+!examples/*.ics

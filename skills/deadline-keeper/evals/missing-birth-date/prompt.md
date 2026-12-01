@@ -1,0 +1,1 @@
+I live in Italy. Please remind me before my documents expire: my Italian ID card was issued on 2021-02-03 and my driving licence (category B) was renewed on 2020-06-01. No expiry dates are printed on the photos I have.

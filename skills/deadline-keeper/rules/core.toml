@@ -1,0 +1,141 @@
+# Core rules: work in every country. Country packs extend this file.
+# Format: references/adding-a-country.md
+
+[pack]
+id = "core"
+name = "Core (any country)"
+language = "en"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "core.expiry"
+applies_to = ["document", "passport", "id_card", "driving_licence", "health_card",
+              "residence_permit", "insurance", "vehicle_document", "travel_pass"]
+fallback = true          # only when no more specific rule already handles expiry_date
+claims = ["expiry_date"]
+method = "field"
+needs = ["expiry_date"]
+lead_days = [30, 7]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+field = "expiry_date"
+[rules.title]
+en = "{label} expires"
+it = "Scade: {label}"
+[rules.summary]
+en = "Expiry date as printed on the document."
+it = "Data di scadenza riportata sul documento."
+[[rules.sources]]
+title = "The document itself (printed expiry date)"
+url = "https://github.com/andrealb022/deadline-keeper#how-dates-are-computed"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "core.deadline"
+applies_to = "deadline"
+method = "field"
+needs = ["date", "label"]
+lead_days = [7, 1]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+field = "date"
+[rules.title]
+en = "{label}"
+it = "{label}"
+[rules.summary]
+en = "Deadline stated in a document (bill, letter, notice)."
+it = "Scadenza indicata in un documento (bolletta, lettera, avviso)."
+[[rules.sources]]
+title = "The document the date was read from"
+url = "https://github.com/andrealb022/deadline-keeper#how-dates-are-computed"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "core.subscription.renewal"
+applies_to = "subscription"
+method = "recurring"
+needs = ["renewal_date", "period"]
+confidence = "high"
+verified = 2026-12-01
+[rules.lead_days]
+weekly = [1]
+monthly = [3]
+default = [14, 3]
+[rules.params]
+anchor = "renewal_date"
+period_field = "period"
+[rules.title]
+en = "{label} renews"
+it = "Rinnovo {label}"
+[rules.summary]
+en = "Cancel before this date if you no longer use it."
+it = "Disdici prima di questa data se non lo usi più."
+[[rules.sources]]
+title = "Subscription receipt or account page"
+url = "https://github.com/andrealb022/deadline-keeper#how-dates-are-computed"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "core.subscription.trial"
+applies_to = "subscription"
+method = "field"
+needs = ["trial_end_date"]
+lead_days = [3, 1]
+confidence = "high"
+verified = 2026-12-01
+when = { on_trial = true }
+[rules.params]
+field = "trial_end_date"
+[rules.title]
+en = "Free trial ends: {label}"
+it = "Fine prova gratuita: {label}"
+[rules.summary]
+en = "After this date the paid plan starts unless you cancel."
+it = "Dopo questa data parte l'abbonamento a pagamento, se non disdici."
+[[rules.sources]]
+title = "Trial confirmation email or account page"
+url = "https://github.com/andrealb022/deadline-keeper#how-dates-are-computed"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "core.contract.cancel"
+applies_to = "contract"
+method = "notice"
+needs = ["end_date", "notice_days", "renewal_period_months?"]
+lead_days = [14, 3]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+end = "end_date"
+notice = "notice_days"
+renew_months = "renewal_period_months"
+[rules.title]
+en = "Last day to cancel: {label}"
+it = "Ultimo giorno per disdire: {label}"
+[rules.summary]
+en = "Send the cancellation by this date, or the contract renews."
+it = "Invia la disdetta entro questa data, altrimenti il contratto si rinnova."
+[[rules.sources]]
+title = "The contract's renewal and notice clause"
+url = "https://github.com/andrealb022/deadline-keeper#how-dates-are-computed"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "core.purchase.warranty"
+applies_to = "purchase"
+method = "field"
+needs = ["warranty_end_date"]
+lead_days = [30]
+confidence = "high"
+verified = 2026-12-01
+when = { has_commercial_warranty = true }
+[rules.params]
+field = "warranty_end_date"
+[rules.title]
+en = "Manufacturer warranty ends: {label}"
+it = "Fine garanzia del produttore: {label}"
+[[rules.sources]]
+title = "Warranty certificate"
+url = "https://github.com/andrealb022/deadline-keeper#how-dates-are-computed"

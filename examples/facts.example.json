@@ -1,0 +1,18 @@
+{
+  "country": "IT",
+  "region": "Campania",
+  "person": { "birth_date": "1994-05-20" },
+  "items": [
+    { "type": "vehicle", "label": "Fiat Panda", "vehicle_kind": "car", "registration_date": "2019-03-12",
+      "last_inspection_date": "2025-03-18", "insurance_expiry": "2027-01-10" },
+    { "type": "id_card", "label": "Carta d'identità", "issue_date": "2021-02-03" },
+    { "type": "passport", "label": "Passaporto", "expiry_date": "2029-07-01" },
+    { "type": "subscription", "label": "Netflix", "renewal_date": "2026-12-15", "period": "monthly", "price": "13,99 €" },
+    { "type": "subscription", "label": "Abbonamento annuale treno", "renewal_date": "2027-03-01", "period": "yearly" },
+    { "type": "contract", "label": "Palestra", "end_date": "2027-02-28", "notice_days": 30 },
+    { "type": "purchase", "label": "Lavatrice", "delivery_date": "2025-06-10" },
+    { "type": "household", "label": "Casa", "pays_imu": true, "files_730": true },
+    { "type": "boiler", "label": "Caldaia", "fuel": "gas", "power_kw": 24, "last_efficiency_check": "2023-10-05",
+      "last_maintenance": "2025-11-20" }
+  ]
+}

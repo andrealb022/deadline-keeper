@@ -1,0 +1,1 @@
+Today is 2026-12-01, I'm in Italy (Lazio). My car AB123CD was registered on 2023-09-20. Insurance policy 778899001122 expires on 2027-02-14. My codice fiscale is RSSMRA80A01H501U. Make me a calendar file.

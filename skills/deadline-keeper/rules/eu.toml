@@ -1,0 +1,33 @@
+# European Union: rules shared by every EU country. Country packs of EU
+# members extend this file.
+
+[pack]
+id = "eu"
+name = "European Union"
+extends = ["core"]
+language = "en"
+
+# --------------------------------------------------------------------------
+[[rules]]
+id = "eu.purchase.legal_guarantee"
+applies_to = "purchase"
+method = "field"
+needs = ["delivery_date"]
+lead_days = [30]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+field = "delivery_date"
+offset_months = 24
+[rules.title]
+en = "Legal guarantee ends: {label}"
+it = "Fine garanzia legale: {label}"
+[rules.summary]
+en = "The seller must fix or replace faulty goods for at least two years from delivery (Directive (EU) 2019/771). Some countries give more."
+it = "Il venditore deve riparare o sostituire il bene difettoso per almeno due anni dalla consegna (Direttiva UE 2019/771)."
+[[rules.sources]]
+title = "European Commission – Consumer sales and guarantees"
+url = "https://commission.europa.eu/law/law-topic/consumer-protection-law/consumer-contract-law/consumer-sales-and-guarantees_en"
+[[rules.sources]]
+title = "ECC-Net – Guarantees and warranties"
+url = "https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/shopping-rights/guarantees-and-warranties"

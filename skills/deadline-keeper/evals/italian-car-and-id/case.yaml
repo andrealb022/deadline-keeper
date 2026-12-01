@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: italian-car-and-id
+expected_outcome: |
+  Builds a facts file from facts stated in Italian, runs the engine, replies in
+  Italian with the upcoming deadlines (including computed ones) and delivers an
+  .ics file.
+---
+tags: [deadline-keeper]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Bash]

@@ -1,0 +1,525 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//andrealb022//deadline-keeper//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Scadenze
+BEGIN:VEVENT
+UID:4fbfa1aa63b7381fd08f@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Rinnovo Netflix
+DESCRIPTION:Disdici prima di questa data se non lo usi più.\nImporto: 13\,
+ 99 €\nRegola: core.subscription.renewal (verificata il 2026-12-01)\nFont
+ e: Subscription receipt or account page — https://github.com/andrealb022
+ /deadline-keeper#how-dates-are-computed
+CATEGORIES:subscription
+TRANSP:TRANSPARENT
+RRULE:FREQ=MONTHLY;BYMONTHDAY=15
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Rinnovo Netflix
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b6db09e9869fd3861f51@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:IMU (saldo)
+DESCRIPTION:IMU: acconto entro il 16 giugno\, saldo entro il 16 dicembre (L
+ . 160/2019\, art. 1 c. 762). Se cade di sabato o festivo\, si paga il prim
+ o giorno feriale dopo.\nRegola: it.home.imu (verificata il 2026-12-01)\nFo
+ nte: Il Sole 24 Ore NT+ Fisco – Acconto IMU 2026: termini e modalità di
+  versamento — https://ntplusfisco.ilsole24ore.com/art/acconto-imu-novita
+ -anche-immobili-inagibili-e-colpiti-eventi-naturali-AI68jnJD\nFonte: Fisco
+ eTasse – Le scadenze di sabato slittano sempre (DL 70/2011) — https://
+ www.fiscoetasse.com/rassegna-stampa/14300-decreto-sviluppo-le-scadenze-di-
+ sabato-slittano-sempre.html
+CATEGORIES:household
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (saldo)
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (saldo)
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc5b63338cbff08954b6@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Scade l'assicurazione RC: Fiat Panda
+DESCRIPTION:Il tacito rinnovo è abolito: senza una nuova polizza la copert
+ ura resta solo per 15 giorni dopo la scadenza (solo polizze annuali).\nReg
+ ola: it.vehicle.insurance (verificata il 2026-12-01)\nFonte: SicurAUTO –
+  RC auto: tacito rinnovo e tolleranza di 15 giorni — https://www.sicurau
+ to.it/guide-utili/assicurazioni/tacito-rinnovo-e-tolleranza-di-15-giorni-d
+ opo-la-scadenza/
+CATEGORIES:vehicle
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade l'assicurazione RC: Fiat Panda
+TRIGGER:-P29DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade l'assicurazione RC: Fiat Panda
+TRIGGER:-P6DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d7ee9cf87d6053d5d18b@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Ultimo giorno per disdire: Palestra
+DESCRIPTION:Invia la disdetta entro questa data\, altrimenti il contratto s
+ i rinnova.\nIl contratto si rinnova il 2027-02-28.\nRegola: core.contract.
+ cancel (verificata il 2026-12-01)\nFonte: The contract's renewal and notic
+ e clause — https://github.com/andrealb022/deadline-keeper#how-dates-are-
+ computed
+CATEGORIES:contract
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Ultimo giorno per disdire: Palestra
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Ultimo giorno per disdire: Palestra
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1fe367f1363770a8121e@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Rinnovo Abbonamento annuale treno
+DESCRIPTION:Disdici prima di questa data se non lo usi più.\nRegola: core.
+ subscription.renewal (verificata il 2026-12-01)\nFonte: Subscription recei
+ pt or account page — https://github.com/andrealb022/deadline-keeper#how-
+ dates-are-computed
+CATEGORIES:subscription
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Rinnovo Abbonamento annuale treno
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Rinnovo Abbonamento annuale treno
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8dd1f403b99c1b796732@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Revisione: Fiat Panda
+DESCRIPTION:Va fatta entro la fine di questo mese: la prima dopo 4 anni dal
+ l'immatricolazione\, poi ogni 2 anni. Nessuna tolleranza dopo il mese di s
+ cadenza.\nTaxi\, ambulanze\, veicoli a noleggio e mezzi sopra 3\,5 t hanno
+  la revisione annuale: non sono coperti.\nRegola: it.vehicle.inspection (v
+ erificata il 2026-12-01)\nFonte: Ministero delle Infrastrutture e dei Tras
+ porti – Revisione periodica dei veicoli — https://www.mit.gov.it/revis
+ ione-periodica-veicoli\nFonte: MIT – Quando fare la revisione periodica 
+ — https://mit.gov.it/node/2789
+CATEGORIES:vehicle
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Revisione: Fiat Panda
+TRIGGER:-P44DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Revisione: Fiat Panda
+TRIGGER:-P13DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3646d4cf62b32ab12ecc@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Bollo: Fiat Panda
+DESCRIPTION:Si paga entro l'ultimo giorno del mese successivo a quello di s
+ cadenza (se è festivo\, il primo giorno feriale dopo).\nMese di scadenza 
+ stimato dalla data di immatricolazione: controlla l'ultima ricevuta.\nAlcu
+ ne Regioni (Lombardia\, Piemonte\, Trento\, Bolzano) hanno regole proprie:
+  controlla l'ultima ricevuta o il servizio ACI. Dal 2028 cambiano le scade
+ nze per i veicoli di nuova immatricolazione.\n⚠ Verifica questa data: la
+  regola può cambiare di anno in anno.\nRegola: it.vehicle.tax (verificata
+  il 2026-12-01)\nFonte: ACI L'Automobile – Bollo auto: dove\, come e qua
+ ndo si paga — https://www.lautomobile.aci.it/attualita/bollo-auto-dove-c
+ ome-e-quando-si-paga/\nFonte: Regione Piemonte – Bollo auto: quando paga
+ re — https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilist
+ ica-bollo-auto/bollo-auto-quando-pagare\nFonte: Altroconsumo – Bollo aut
+ o: quando e come pagarlo (eccezione Lombardia) — https://www.altroconsum
+ o.it/soldi/imposte-e-tasse/consigli/bollo-auto-quando-e-come-pagarlo
+CATEGORIES:vehicle
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Bollo: Fiat Panda
+TRIGGER:-P19DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Bollo: Fiat Panda
+TRIGGER:-P4DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b9292a24a3e9bc51b04d@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:Fine garanzia legale: Lavatrice
+DESCRIPTION:Il venditore risponde dei difetti che si manifestano entro 2 an
+ ni dalla consegna (Codice del Consumo\, art. 133). Denuncia il difetto ent
+ ro 2 mesi da quando lo scopri.\nRegola: it.purchase.legal_guarantee (verif
+ icata il 2026-12-01)\nFonte: MIMIT – Garanzia legale — https://www.mim
+ it.gov.it/it/mercato-e-consumatori/tutela-del-consumatore/diritti-del-cons
+ umatore/garanzia-legale\nFonte: Brocardi – Art. 133 Codice del consumo 
+ — https://brocardi.it/codice-del-consumo/parte-iv/titolo-iii/capo-i/art1
+ 33.html
+CATEGORIES:purchase
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Fine garanzia legale: Lavatrice
+TRIGGER:-P29DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7298119bf17b041950d2@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:IMU (acconto)
+DESCRIPTION:IMU: acconto entro il 16 giugno\, saldo entro il 16 dicembre (L
+ . 160/2019\, art. 1 c. 762). Se cade di sabato o festivo\, si paga il prim
+ o giorno feriale dopo.\nRegola: it.home.imu (verificata il 2026-12-01)\nFo
+ nte: Il Sole 24 Ore NT+ Fisco – Acconto IMU 2026: termini e modalità di
+  versamento — https://ntplusfisco.ilsole24ore.com/art/acconto-imu-novita
+ -anche-immobili-inagibili-e-colpiti-eventi-naturali-AI68jnJD\nFonte: Fisco
+ eTasse – Le scadenze di sabato slittano sempre (DL 70/2011) — https://
+ www.fiscoetasse.com/rassegna-stampa/14300-decreto-sviluppo-le-scadenze-di-
+ sabato-slittano-sempre.html
+CATEGORIES:household
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (acconto)
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (acconto)
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2784f9811342ba774c27@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:Invio del modello 730
+DESCRIPTION:Termine per presentare il 730\, precompilato od ordinario. Il p
+ recompilato è disponibile da fine aprile.\nLa data è confermata per il 2
+ 026\; viene fissata ogni anno\, quindi verificala sul sito dell'Agenzia de
+ lle Entrate.\n⚠ Verifica questa data: la regola può cambiare di anno in
+  anno.\nRegola: it.tax.730 (verificata il 2026-12-01)\nFonte: Fiscomania 
+ – Scadenza 730: calendario 2026 — https://fiscomania.com/730-scadenza/
+ \nFonte: Sky TG24 – Fino a quando si può fare il 730 — https://tg24.s
+ ky.it/economia/2026/06/30/fino-a-quando-si-puo-fare-il-730
+CATEGORIES:household
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Invio del modello 730
+TRIGGER:-P59DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Invio del modello 730
+TRIGGER:-P13DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:914f648b4689696447ab@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:Controllo di efficienza energetica (fumi) caldaia: Caldaia
+DESCRIPTION:Base nazionale (DPR 74/2013\, all. A): ogni 4 anni a gas/GPL\, 
+ ogni 2 a combustibile liquido o solido\, fino a 100 kW\; tempi dimezzati s
+ opra 100 kW.\nMolte Regioni (per esempio la Lombardia) chiedono controlli 
+ più frequenti: verifica con il tuo manutentore o il catasto impianti regi
+ onale.\n⚠ Le regole locali possono essere diverse: verifica con l'ente c
+ ompetente.\nRegola: it.home.boiler_efficiency (verificata il 2026-12-01)\n
+ Fonte: Edilizia.com – Manutenzione e controlli caldaia: obblighi e frequ
+ enza — https://www.edilizia.com/notizie/manutenzione-e-controlli-caldaia
+ -obblighi-e-frequenza-revisioni-bollino-blu/\nFonte: PuntoSicuro – Le nu
+ ove norme per i controlli di efficienza delle caldaie — https://www.punt
+ osicuro.it/manutenzioni-verifiche-periodiche-C-113/le-nuove-norme-per-i-co
+ ntrolli-di-efficienza-delle-caldaie-AR-13244/
+CATEGORIES:boiler
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Controllo di efficienza energetica (fumi) caldaia: 
+ Caldaia
+TRIGGER:-P29DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0f72f60f42dd736e984e@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Manutenzione caldaia: Caldaia
+DESCRIPTION:La frequenza della manutenzione la indica l'installatore o il p
+ roduttore nel libretto di impianto (in genere ogni anno).\n⚠ Le regole l
+ ocali possono essere diverse: verifica con l'ente competente.\nRegola: it.
+ home.boiler_maintenance (verificata il 2026-12-01)\nFonte: Edilizia.com 
+ – Manutenzione e controlli caldaia: obblighi e frequenza — https://www
+ .edilizia.com/notizie/manutenzione-e-controlli-caldaia-obblighi-e-frequenz
+ a-revisioni-bollino-blu/
+CATEGORIES:boiler
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Manutenzione caldaia: Caldaia
+TRIGGER:-P29DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:076ccb555aed1f608f43@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:IMU (saldo)
+DESCRIPTION:IMU: acconto entro il 16 giugno\, saldo entro il 16 dicembre (L
+ . 160/2019\, art. 1 c. 762). Se cade di sabato o festivo\, si paga il prim
+ o giorno feriale dopo.\nRegola: it.home.imu (verificata il 2026-12-01)\nFo
+ nte: Il Sole 24 Ore NT+ Fisco – Acconto IMU 2026: termini e modalità di
+  versamento — https://ntplusfisco.ilsole24ore.com/art/acconto-imu-novita
+ -anche-immobili-inagibili-e-colpiti-eventi-naturali-AI68jnJD\nFonte: Fisco
+ eTasse – Le scadenze di sabato slittano sempre (DL 70/2011) — https://
+ www.fiscoetasse.com/rassegna-stampa/14300-decreto-sviluppo-le-scadenze-di-
+ sabato-slittano-sempre.html
+CATEGORIES:household
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (saldo)
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (saldo)
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1b832e33d51c50b443bb@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:Rinnovo Abbonamento annuale treno
+DESCRIPTION:Disdici prima di questa data se non lo usi più.\nRegola: core.
+ subscription.renewal (verificata il 2026-12-01)\nFonte: Subscription recei
+ pt or account page — https://github.com/andrealb022/deadline-keeper#how-
+ dates-are-computed
+CATEGORIES:subscription
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Rinnovo Abbonamento annuale treno
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Rinnovo Abbonamento annuale treno
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5ec4406ed06f4893926a@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20280502
+DTEND;VALUE=DATE:20280503
+SUMMARY:Bollo: Fiat Panda
+DESCRIPTION:Si paga entro l'ultimo giorno del mese successivo a quello di s
+ cadenza (se è festivo\, il primo giorno feriale dopo).\nMese di scadenza 
+ stimato dalla data di immatricolazione: controlla l'ultima ricevuta.\nAlcu
+ ne Regioni (Lombardia\, Piemonte\, Trento\, Bolzano) hanno regole proprie:
+  controlla l'ultima ricevuta o il servizio ACI. Dal 2028 cambiano le scade
+ nze per i veicoli di nuova immatricolazione.\n⚠ Verifica questa data: la
+  regola può cambiare di anno in anno.\nRegola: it.vehicle.tax (verificata
+  il 2026-12-01)\nFonte: ACI L'Automobile – Bollo auto: dove\, come e qua
+ ndo si paga — https://www.lautomobile.aci.it/attualita/bollo-auto-dove-c
+ ome-e-quando-si-paga/\nFonte: Regione Piemonte – Bollo auto: quando paga
+ re — https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilist
+ ica-bollo-auto/bollo-auto-quando-pagare\nFonte: Altroconsumo – Bollo aut
+ o: quando e come pagarlo (eccezione Lombardia) — https://www.altroconsum
+ o.it/soldi/imposte-e-tasse/consigli/bollo-auto-quando-e-come-pagarlo
+CATEGORIES:vehicle
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Bollo: Fiat Panda
+TRIGGER:-P19DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Bollo: Fiat Panda
+TRIGGER:-P4DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:16869d354ef14f3ea788@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20280616
+DTEND;VALUE=DATE:20280617
+SUMMARY:IMU (acconto)
+DESCRIPTION:IMU: acconto entro il 16 giugno\, saldo entro il 16 dicembre (L
+ . 160/2019\, art. 1 c. 762). Se cade di sabato o festivo\, si paga il prim
+ o giorno feriale dopo.\nRegola: it.home.imu (verificata il 2026-12-01)\nFo
+ nte: Il Sole 24 Ore NT+ Fisco – Acconto IMU 2026: termini e modalità di
+  versamento — https://ntplusfisco.ilsole24ore.com/art/acconto-imu-novita
+ -anche-immobili-inagibili-e-colpiti-eventi-naturali-AI68jnJD\nFonte: Fisco
+ eTasse – Le scadenze di sabato slittano sempre (DL 70/2011) — https://
+ www.fiscoetasse.com/rassegna-stampa/14300-decreto-sviluppo-le-scadenze-di-
+ sabato-slittano-sempre.html
+CATEGORIES:household
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (acconto)
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: IMU (acconto)
+TRIGGER:-P2DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dc7934bdf924bb383ca0@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Invio del modello 730
+DESCRIPTION:Termine per presentare il 730\, precompilato od ordinario. Il p
+ recompilato è disponibile da fine aprile.\nLa data è confermata per il 2
+ 026\; viene fissata ogni anno\, quindi verificala sul sito dell'Agenzia de
+ lle Entrate.\n⚠ Verifica questa data: la regola può cambiare di anno in
+  anno.\nRegola: it.tax.730 (verificata il 2026-12-01)\nFonte: Fiscomania 
+ – Scadenza 730: calendario 2026 — https://fiscomania.com/730-scadenza/
+ \nFonte: Sky TG24 – Fino a quando si può fare il 730 — https://tg24.s
+ ky.it/economia/2026/06/30/fino-a-quando-si-puo-fare-il-730
+CATEGORIES:household
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Invio del modello 730
+TRIGGER:-P59DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Invio del modello 730
+TRIGGER:-P13DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7344a73cf8eaee9734b2@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20290701
+DTEND;VALUE=DATE:20290702
+SUMMARY:Scade il passaporto: Passaporto
+DESCRIPTION:Molti Paesi chiedono almeno 6 mesi di validità residua: per qu
+ esto c'è un promemoria 9 e 6 mesi prima.\nRegola: it.passport.expiry (ver
+ ificata il 2026-12-01)\nFonte: Polizia di Stato – Validità del passapor
+ to (3\, 5 o 10 anni) — https://poliziadistato.it/articolo/pdf/26931
+CATEGORIES:passport
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade il passaporto: Passaporto
+TRIGGER:-P269DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade il passaporto: Passaporto
+TRIGGER:-P179DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade il passaporto: Passaporto
+TRIGGER:-P29DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ab0ca4d5e9c7ae59e658@deadline-keeper
+DTSTAMP:20261201T000000Z
+SEQUENCE:480960
+DTSTART;VALUE=DATE:20300520
+DTEND;VALUE=DATE:20300521
+SUMMARY:Scade la carta d'identità: Carta d'identità
+DESCRIPTION:La CIE scade al compleanno\; si può rinnovare da 180 giorni pr
+ ima.\nValidità: 3 anni sotto i 3 anni\, 5 anni fino a 18\, poi al massimo
+  10. Dal 30 luglio 2026 la CIE rilasciata a chi ha già 70 anni non scade 
+ (DL 19/2026).\nRegola: it.id_card.expiry (verificata il 2026-12-01)\nFonte
+ : Comune di Cento – CIE illimitata per gli over 70 e carta cartacea dal 
+ 3 agosto 2026 — https://www.comune.cento.fe.it/it/news/carta-di-identita
+ -cartacea-cosa-cambia-dal-3-agosto-2026\nFonte: LentePubblica – Carta d'
+ identità elettronica: durata e rinnovo — https://lentepubblica.it/come-
+ fare-per-pa/carta-didentita-elettronica-cie/
+CATEGORIES:id_card
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade la carta d'identità: Carta d'identità
+TRIGGER:-P179DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Promemoria: Scade la carta d'identità: Carta d'identità
+TRIGGER:-P29DT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

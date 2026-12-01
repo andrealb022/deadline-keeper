@@ -1,0 +1,409 @@
+# Italia: regole per le scadenze italiane.
+# Ogni regola indica le fonti e la data in cui è stata verificata.
+# Formato: references/adding-a-country.md
+
+[pack]
+id = "it"
+name = "Italia"
+extends = ["eu"]
+language = "it"
+
+[pack.holidays]
+# Festività nazionali (L. 260/1949 e succ.; 4 ottobre dal 2026, L. 151/2025).
+# I santi patroni locali non sono inclusi.
+fixed = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-25", "12-26"]
+easter_monday = true
+extra = [{ date = "10-04", since = 2026 }]
+
+# ================================================================ veicoli
+
+[[rules]]
+id = "it.vehicle.inspection"
+applies_to = "vehicle"
+when = { vehicle_kind = ["car", "motorcycle", "moped", "van"] }
+method = "periodic_month_end"
+needs = ["registration_date", "last_inspection_date?"]
+lead_days = [45, 14]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+start = "registration_date"
+last = "last_inspection_date"
+first_years = 4
+every_years = 2
+[rules.title]
+it = "Revisione: {label}"
+en = "Vehicle inspection (revisione): {label}"
+[rules.summary]
+it = "Va fatta entro la fine di questo mese: la prima dopo 4 anni dall'immatricolazione, poi ogni 2 anni. Nessuna tolleranza dopo il mese di scadenza."
+en = "Due by the end of this month: first after 4 years from registration, then every 2 years. No grace period."
+[rules.notes]
+it = "Taxi, ambulanze, veicoli a noleggio e mezzi sopra 3,5 t hanno la revisione annuale: non sono coperti."
+en = "Taxis, ambulances, rental vehicles and vehicles over 3.5 t need a yearly inspection and are not covered."
+[[rules.sources]]
+title = "Ministero delle Infrastrutture e dei Trasporti – Revisione periodica dei veicoli"
+url = "https://www.mit.gov.it/revisione-periodica-veicoli"
+[[rules.sources]]
+title = "MIT – Quando fare la revisione periodica"
+url = "https://mit.gov.it/node/2789"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.vehicle.tax"
+applies_to = "vehicle"
+when = { vehicle_kind = ["car", "motorcycle", "van"] }
+method = "annual_month_end_after"
+needs = ["tax_expiry_month|registration_date", "region?"]
+lead_days = [20, 5]
+confidence = "medium"
+verified = 2026-12-01
+[rules.params]
+month_field = "tax_expiry_month"
+fallback_start = "registration_date"
+shift = true
+region_month_shift = [{ region = "lombardia", shift = -1, min_year = 2004 }]
+[rules.title]
+it = "Bollo: {label}"
+en = "Car tax (bollo): {label}"
+[rules.summary]
+it = "Si paga entro l'ultimo giorno del mese successivo a quello di scadenza (se è festivo, il primo giorno feriale dopo)."
+en = "Pay by the last day of the month after the expiry month (next business day if that is a holiday)."
+[rules.notes]
+it = "Alcune Regioni (Lombardia, Piemonte, Trento, Bolzano) hanno regole proprie: controlla l'ultima ricevuta o il servizio ACI. Dal 2028 cambiano le scadenze per i veicoli di nuova immatricolazione."
+en = "Some regions (Lombardy, Piedmont, Trento, Bolzano) have their own rules: check your last receipt or the ACI service. Rules for newly registered vehicles change from 2028."
+[[rules.sources]]
+title = "ACI L'Automobile – Bollo auto: dove, come e quando si paga"
+url = "https://www.lautomobile.aci.it/attualita/bollo-auto-dove-come-e-quando-si-paga/"
+[[rules.sources]]
+title = "Regione Piemonte – Bollo auto: quando pagare"
+url = "https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilistica-bollo-auto/bollo-auto-quando-pagare"
+[[rules.sources]]
+title = "Altroconsumo – Bollo auto: quando e come pagarlo (eccezione Lombardia)"
+url = "https://www.altroconsumo.it/soldi/imposte-e-tasse/consigli/bollo-auto-quando-e-come-pagarlo"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.vehicle.insurance"
+applies_to = "vehicle"
+method = "field"
+needs = ["insurance_expiry"]
+lead_days = [30, 7]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+field = "insurance_expiry"
+[rules.title]
+it = "Scade l'assicurazione RC: {label}"
+en = "Car insurance (RC auto) expires: {label}"
+[rules.summary]
+it = "Il tacito rinnovo è abolito: senza una nuova polizza la copertura resta solo per 15 giorni dopo la scadenza (solo polizze annuali)."
+en = "No automatic renewal: without a new policy, cover lasts only 15 more days (annual policies only)."
+[[rules.sources]]
+title = "SicurAUTO – RC auto: tacito rinnovo e tolleranza di 15 giorni"
+url = "https://www.sicurauto.it/guide-utili/assicurazioni/tacito-rinnovo-e-tolleranza-di-15-giorni-dopo-la-scadenza/"
+
+# ================================================================ documenti
+
+[[rules]]
+id = "it.driving_licence.renewal"
+applies_to = "driving_licence"
+when = { category = ["AM", "A1", "A2", "A", "B1", "B", "BE"] }
+claims = ["expiry_date"]
+method = "birthday_validity"
+needs = ["expiry_date|issue_date", "birth_date"]
+lead_days = [120, 30]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+printed = "expiry_date"
+issue = "issue_date"
+align_birthday = true
+bands = [{ below = 50, years = 10 }, { below = 70, years = 5 }, { below = 80, years = 3 }, { below = 999, years = 2 }]
+[rules.title]
+it = "Scade la patente: {label}"
+en = "Driving licence expires: {label}"
+[rules.summary]
+it = "La patente scade il giorno del compleanno. Il rinnovo si può fare da 4 mesi prima."
+en = "The licence expires on the holder's birthday. Renewal is possible from 4 months before."
+[rules.notes]
+it = "Validità: 10 anni fino a 50 anni, 5 fino a 70, 3 fino a 80, poi 2. Il nuovo Codice della strada (in discussione a dicembre 2026) porterebbe la validità di 10 anni fino a 65 anni: non è ancora in vigore."
+en = "Validity: 10 years up to age 50, 5 up to 70, 3 up to 80, then 2. A draft reform (December 2026) would extend 10-year validity to age 65; it is not in force yet."
+[[rules.sources]]
+title = "Ministero delle Infrastrutture e dei Trasporti – Rinnovo patente"
+url = "https://www.mit.gov.it/rinnovo-patente"
+[[rules.sources]]
+title = "Sky TG24 – Rinnovo patente over 50 e nuovo Codice della strada (1 dicembre 2026)"
+url = "https://tg24.sky.it/motori/auto/2026/12/01/rinnovo-patente-di-guida-over-50-nuovo-codice-strada"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.id_card.expiry"
+applies_to = "id_card"
+claims = ["expiry_date"]
+method = "birthday_validity"
+needs = ["expiry_date|issue_date", "birth_date"]
+lead_days = [180, 30]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+printed = "expiry_date"
+issue = "issue_date"
+align_birthday = true
+bands = [{ below = 3, years = 3 }, { below = 18, years = 5 }, { below = 999, years = 9 }]
+unlimited_from_age = 70
+unlimited_since = "2026-07-30"
+[rules.title]
+it = "Scade la carta d'identità: {label}"
+en = "Identity card expires: {label}"
+[rules.summary]
+it = "La CIE scade al compleanno; si può rinnovare da 180 giorni prima."
+en = "The Italian ID card expires on the holder's birthday; renewal is possible from 180 days before."
+[rules.notes]
+it = "Validità: 3 anni sotto i 3 anni, 5 anni fino a 18, poi al massimo 10. Dal 30 luglio 2026 la CIE rilasciata a chi ha già 70 anni non scade (DL 19/2026)."
+en = "Validity: 3 years under age 3, 5 years up to 18, then at most 10. Since 30 July 2026 cards issued to people aged 70+ do not expire."
+[[rules.sources]]
+title = "Comune di Cento – CIE illimitata per gli over 70 e carta cartacea dal 3 agosto 2026"
+url = "https://www.comune.cento.fe.it/it/news/carta-di-identita-cartacea-cosa-cambia-dal-3-agosto-2026"
+[[rules.sources]]
+title = "LentePubblica – Carta d'identità elettronica: durata e rinnovo"
+url = "https://lentepubblica.it/come-fare-per-pa/carta-didentita-elettronica-cie/"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.id_card.paper"
+applies_to = "id_card"
+when = { paper = true }
+method = "fixed_once"
+needs = ["paper"]
+lead_days = [60, 14]
+confidence = "medium"
+verified = 2026-12-01
+[rules.params]
+date = "2027-01-31"
+[rules.title]
+it = "Carta d'identità cartacea: ultimo giorno di uso in Italia"
+en = "Paper ID card: last day it can be used in Italy"
+[rules.summary]
+it = "Dal 3 agosto 2026 la carta cartacea non vale per l'espatrio; la proroga al 31 gennaio 2027 riguarda solo alcuni usi in Italia. Chiedi la CIE al Comune."
+en = "Since 3 August 2026 paper ID cards are not valid for travel; the extension to 31 January 2027 covers only some uses in Italy. Apply for the electronic card."
+[[rules.sources]]
+title = "Famiglia Cristiana – Proroga della carta cartacea al 31 gennaio 2027"
+url = "https://www.famigliacristiana.it/attualita/novita-carta-identita-cartacea-over-70-nhphf4t0"
+[[rules.sources]]
+title = "Planito – Scadenza carta d'identità: DL 108/2026 e legge 142/2026"
+url = "https://planito.it/blog/scadenza-carta-identita-documenti"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.passport.expiry"
+applies_to = "passport"
+claims = ["expiry_date"]
+method = "birthday_validity"
+needs = ["expiry_date|issue_date", "birth_date"]
+lead_days = [270, 180, 30]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+printed = "expiry_date"
+issue = "issue_date"
+align_birthday = false
+bands = [{ below = 3, years = 3 }, { below = 18, years = 5 }, { below = 999, years = 10 }]
+[rules.title]
+it = "Scade il passaporto: {label}"
+en = "Passport expires: {label}"
+[rules.summary]
+it = "Molti Paesi chiedono almeno 6 mesi di validità residua: per questo c'è un promemoria 9 e 6 mesi prima."
+en = "Many countries require 6 months of remaining validity, hence reminders 9 and 6 months before."
+[[rules.sources]]
+title = "Polizia di Stato – Validità del passaporto (3, 5 o 10 anni)"
+url = "https://poliziadistato.it/articolo/pdf/26931"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.residence_permit.renewal"
+applies_to = "residence_permit"
+method = "field"
+needs = ["expiry_date"]
+lead_days = [30, 7]
+confidence = "medium"
+verified = 2026-12-01
+[rules.params]
+field = "expiry_date"
+offset_days = -90
+[rules.title]
+it = "Chiedi il rinnovo del permesso di soggiorno: {label}"
+en = "Apply to renew your residence permit: {label}"
+[rules.summary]
+it = "Il rinnovo va chiesto in Questura almeno 90 giorni prima della scadenza (art. 5, c. 4, D.Lgs. 286/1998)."
+en = "Apply at the Questura at least 90 days before expiry (art. 5(4), Legislative Decree 286/1998)."
+[rules.notes]
+it = "Fino al 21 maggio 2026 il termine era di 60 giorni."
+en = "Until 21 May 2026 the period was 60 days."
+[[rules.sources]]
+title = "Brocardi – Art. 5 Testo unico sull'immigrazione (testo vigente)"
+url = "https://www.brocardi.it/testo-unico-immigrazione/titolo-ii/capo-i/art5.html"
+
+# ================================================================ casa e tasse
+
+[[rules]]
+id = "it.home.imu"
+applies_to = "household"
+when = { pays_imu = true }
+method = "fixed_dates"
+needs = ["pays_imu"]
+lead_days = [14, 3]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+shift = true
+dates = [{ date = "06-16", label = { it = "acconto", en = "first instalment" } },
+         { date = "12-16", label = { it = "saldo", en = "balance" } }]
+[rules.title]
+it = "IMU ({occurrence})"
+en = "IMU property tax ({occurrence})"
+[rules.summary]
+it = "IMU: acconto entro il 16 giugno, saldo entro il 16 dicembre (L. 160/2019, art. 1 c. 762). Se cade di sabato o festivo, si paga il primo giorno feriale dopo."
+en = "IMU: first instalment by 16 June, balance by 16 December; moved to the next business day if needed."
+[[rules.sources]]
+title = "Il Sole 24 Ore NT+ Fisco – Acconto IMU 2026: termini e modalità di versamento"
+url = "https://ntplusfisco.ilsole24ore.com/art/acconto-imu-novita-anche-immobili-inagibili-e-colpiti-eventi-naturali-AI68jnJD"
+[[rules.sources]]
+title = "FiscoeTasse – Le scadenze di sabato slittano sempre (DL 70/2011)"
+url = "https://www.fiscoetasse.com/rassegna-stampa/14300-decreto-sviluppo-le-scadenze-di-sabato-slittano-sempre.html"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.tax.730"
+applies_to = "household"
+when = { files_730 = true }
+method = "fixed_dates"
+needs = ["files_730"]
+lead_days = [60, 14]
+confidence = "medium"
+verified = 2026-12-01
+[rules.params]
+shift = true
+dates = [{ date = "09-30" }]
+[rules.title]
+it = "Invio del modello 730"
+en = "Italian tax return (730) deadline"
+[rules.summary]
+it = "Termine per presentare il 730, precompilato od ordinario. Il precompilato è disponibile da fine aprile."
+en = "Deadline for the 730 return. The pre-filled return is available from late April."
+[rules.notes]
+it = "La data è confermata per il 2026; viene fissata ogni anno, quindi verificala sul sito dell'Agenzia delle Entrate."
+en = "Confirmed for 2026; set every year, so check it with the Agenzia delle Entrate."
+[[rules.sources]]
+title = "Fiscomania – Scadenza 730: calendario 2026"
+url = "https://fiscomania.com/730-scadenza/"
+[[rules.sources]]
+title = "Sky TG24 – Fino a quando si può fare il 730"
+url = "https://tg24.sky.it/economia/2026/06/30/fino-a-quando-si-puo-fare-il-730"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.tax.rai_exemption"
+applies_to = "household"
+when = { rai_exemption = true }
+method = "fixed_dates"
+needs = ["rai_exemption"]
+lead_days = [21, 5]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+shift = true
+dates = [{ date = "01-31", label = { it = "esonero per tutto l'anno", en = "exemption for the whole year" } },
+         { date = "06-30", label = { it = "esonero da luglio a dicembre", en = "exemption July–December" } }]
+[rules.title]
+it = "Dichiarazione di esonero dal canone RAI ({occurrence})"
+en = "TV licence (canone RAI) exemption form ({occurrence})"
+[rules.summary]
+it = "Chi non ha la TV (o ha diritto all'esonero over 75) deve inviare ogni anno la dichiarazione all'Agenzia delle Entrate, altrimenti il canone arriva in bolletta."
+en = "Without a TV (or with the over-75 exemption) you must file the form every year, or the fee is added to the electricity bill."
+[[rules.sources]]
+title = "Informazione Fiscale – Canone RAI 2026: termini per l'esenzione"
+url = "https://www.informazionefiscale.it/esenzione-canone-rai-scadenza-30-giugno-modello-dichiarazione-pagamento"
+[[rules.sources]]
+title = "Altroconsumo – Esenzione canone RAI"
+url = "https://www.altroconsumo.it/soldi/imposte-e-tasse/news/esenzione-canone-rai"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.home.boiler_efficiency"
+applies_to = "boiler"
+method = "every_years_from"
+needs = ["last_efficiency_check", "fuel", "power_kw?"]
+lead_days = [30]
+confidence = "check"
+verified = 2026-12-01
+[rules.params]
+last = "last_efficiency_check"
+by = "fuel"
+power_field = "power_kw"
+halve_above = 100
+years = { gas = 4, methane = 4, metano = 4, lpg = 4, gpl = 4, oil = 2, gasolio = 2, liquid = 2, solid = 2, pellet = 2, wood = 2, legna = 2 }
+[rules.title]
+it = "Controllo di efficienza energetica (fumi) caldaia: {label}"
+en = "Boiler efficiency check: {label}"
+[rules.summary]
+it = "Base nazionale (DPR 74/2013, all. A): ogni 4 anni a gas/GPL, ogni 2 a combustibile liquido o solido, fino a 100 kW; tempi dimezzati sopra 100 kW."
+en = "National baseline (DPR 74/2013): every 4 years for gas/LPG, every 2 for liquid or solid fuel, up to 100 kW; halved above 100 kW."
+[rules.notes]
+it = "Molte Regioni (per esempio la Lombardia) chiedono controlli più frequenti: verifica con il tuo manutentore o il catasto impianti regionale."
+en = "Many regions require more frequent checks: ask your maintenance company or the regional register."
+[[rules.sources]]
+title = "Edilizia.com – Manutenzione e controlli caldaia: obblighi e frequenza"
+url = "https://www.edilizia.com/notizie/manutenzione-e-controlli-caldaia-obblighi-e-frequenza-revisioni-bollino-blu/"
+[[rules.sources]]
+title = "PuntoSicuro – Le nuove norme per i controlli di efficienza delle caldaie"
+url = "https://www.puntosicuro.it/manutenzioni-verifiche-periodiche-C-113/le-nuove-norme-per-i-controlli-di-efficienza-delle-caldaie-AR-13244/"
+
+# ----------------------------------------------------------------
+[[rules]]
+id = "it.home.boiler_maintenance"
+applies_to = "boiler"
+method = "every_months_from"
+needs = ["last_maintenance", "maintenance_interval_months?"]
+lead_days = [30]
+confidence = "check"
+verified = 2026-12-01
+[rules.params]
+last = "last_maintenance"
+interval_field = "maintenance_interval_months"
+default_months = 12
+[rules.title]
+it = "Manutenzione caldaia: {label}"
+en = "Boiler servicing: {label}"
+[rules.summary]
+it = "La frequenza della manutenzione la indica l'installatore o il produttore nel libretto di impianto (in genere ogni anno)."
+en = "Servicing frequency is set by the installer or manufacturer in the system logbook (usually yearly)."
+[[rules.sources]]
+title = "Edilizia.com – Manutenzione e controlli caldaia: obblighi e frequenza"
+url = "https://www.edilizia.com/notizie/manutenzione-e-controlli-caldaia-obblighi-e-frequenza-revisioni-bollino-blu/"
+
+# ================================================================ acquisti
+
+[[rules]]
+id = "it.purchase.legal_guarantee"
+replaces = ["eu.purchase.legal_guarantee"]
+applies_to = "purchase"
+method = "field"
+needs = ["delivery_date"]
+lead_days = [30]
+confidence = "high"
+verified = 2026-12-01
+[rules.params]
+field = "delivery_date"
+offset_months = 24
+[rules.title]
+it = "Fine garanzia legale: {label}"
+en = "Legal guarantee ends: {label}"
+[rules.summary]
+it = "Il venditore risponde dei difetti che si manifestano entro 2 anni dalla consegna (Codice del Consumo, art. 133). Denuncia il difetto entro 2 mesi da quando lo scopri."
+en = "The seller is liable for defects appearing within 2 years of delivery (Consumer Code, art. 133). Report a defect within 2 months of finding it."
+[[rules.sources]]
+title = "MIMIT – Garanzia legale"
+url = "https://www.mimit.gov.it/it/mercato-e-consumatori/tutela-del-consumatore/diritti-del-consumatore/garanzia-legale"
+[[rules.sources]]
+title = "Brocardi – Art. 133 Codice del consumo"
+url = "https://brocardi.it/codice-del-consumo/parte-iv/titolo-iii/capo-i/art133.html"
