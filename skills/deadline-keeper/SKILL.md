@@ -2,6 +2,7 @@
 name: deadline-keeper
 description: Turns personal documents (ID, licence, car papers, bills, receipts, subscriptions) into a calendar file of deadlines with reminders, computing implicit dates from official rules.
 license: MIT
+compatibility: Requires Python 3.11+ (standard library only, no network access).
 ---
 
 # Deadline Keeper

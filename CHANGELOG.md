@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Listed on Agensi: README install option and a flat zip in `dist/agensi/` from `scripts/package.sh`.
+- SKILL.md states the Python 3.11+ requirement in `compatibility`.
+
 ## 1.0.0 — 2026-12-01
 - First release: engine (standard library only), `.ics` output with reminders,
   stable event IDs, privacy guard for plates, document numbers and tax codes.

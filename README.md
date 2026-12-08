@@ -126,6 +126,14 @@ npx skills add andrealb022/deadline-keeper -g     # all projects
 The agent needs to be able to run Python 3.11+.
 </details>
 
+<details>
+<summary><b>Agensi: one-click install</b></summary>
+
+Deadline Keeper is also on [Agensi](https://agensi.io), the skill marketplace for
+Claude Code, Codex, Cursor and other agents. Install it from there and new
+versions reach your agent automatically.
+</details>
+
 ### Usage
 
 Share your documents (PDFs, photos, screenshots) and ask, for example:
@@ -288,6 +296,14 @@ npx skills add andrealb022/deadline-keeper -g     # tutti i progetti
 ```
 
 L'agente deve poter eseguire Python 3.11 o successivo.
+</details>
+
+<details>
+<summary><b>Agensi: installazione in un clic</b></summary>
+
+Deadline Keeper è anche su [Agensi](https://agensi.io), il marketplace di skill per
+Claude Code, Codex, Cursor e altri agenti. Installala da lì e le nuove
+versioni arrivano all'agente in automatico.
 </details>
 
 ### Come si usa
